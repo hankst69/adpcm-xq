@@ -29,3 +29,18 @@ endif()
 
 # define location for header files
 target_include_directories(adpcm-xq-exe PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} )
+
+
+# install rule
+set(ADPCM_PUBLIC_HEADER_FILES ${CMAKE_CURRENT_SOURCE_DIR}/adpcm-lib.h)
+if (NOT DEFINED CMAKE_INSTALL_INCLUDEDIR)
+  set(CMAKE_INSTALL_INCLUDEDIR include)
+endif()
+install(TARGETS adpcm-lib adpcm-xq-exe
+        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+install(FILES ${ADPCM_PUBLIC_HEADER_FILES}
+  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+)
